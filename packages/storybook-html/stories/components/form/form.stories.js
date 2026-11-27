@@ -136,6 +136,17 @@ export default {
             </div>
           </fieldset>
 
+          <fieldset class="uq-form__fieldset">
+            <legend class="uq-form__legend">
+              <h3>Date picker Input</h3>
+            </legend>
+            <div class="uq-form__group">
+              <label class="uq-form__label" for="message">Date picker</label>
+              <span class="uq-form__helper">Helper text for the date picker</span>
+              <input type="date" class="uq-form__input" id="date" name="date">
+            </div>
+          </fieldset>
+
           <h3>Checkboxes</h3>
           <div class="uq-form__group">
             <fieldset>
@@ -378,6 +389,19 @@ export default {
             </div>
           </fieldset>
 
+          <fieldset class="uq-form__fieldset">
+            <legend class="uq-form__legend">
+              <h3>Date picker Input</h3>
+            </legend>
+            <div class="uq-form__group">
+              <label class="uq-form__label" for="message">Date picker</label>
+              <span class="uq-form__helper">Helper text for the date picker</span>
+              <div class="uq-form__date-wrapper">
+                <input type="date" class="uq-form__input" id="date" name="date">
+              </div>
+            </div>
+          </fieldset>
+
           <h3>Checkboxes</h3>
           <fieldset class="uq-form__group">
             <legend>
@@ -501,7 +525,7 @@ SEARCH
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button">Search</button>
+            <button type="submit" class="uq-search-form__submit">Search</button>
           </div>
         </div>
         <br>
@@ -578,6 +602,8 @@ SEARCH
         </div>
       </div>
     </div>
+
+
 </form>
 
 <h2>Kitchen sink form</h2>

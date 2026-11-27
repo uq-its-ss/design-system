@@ -293,6 +293,7 @@
     }
 
     &__search {
+      container: search-input-container / inline-size;
       display: flex;
       flex: 1;
 
@@ -309,6 +310,23 @@
           width: core.$space-xl;
           height: core.$space-xl;
           margin: -0.25rem;
+        }
+      }
+
+      //TODO: Mixin for hiding styles - move from global into body?
+      @container search-input-container (width > 500px) {
+        .uq-button {
+          & .uq-icon {
+            @include sr-only-mixin;
+          }
+        }
+      }
+
+      @container search-input-container not (width > 500px) {
+        .uq-button {
+          & .uq-search-form__submit-label {
+            @include sr-only-mixin;
+          }
         }
       }
     }
@@ -424,5 +442,10 @@
         }
       }
     }
+  }
+
+  input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
   }
 }

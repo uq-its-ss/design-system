@@ -31,7 +31,7 @@ export default {
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button">Search</button>
+            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
         </div>
         <br>
@@ -42,7 +42,7 @@ export default {
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="sr-only">Search</span></button>
+            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
         </div>
         <br>
@@ -53,7 +53,7 @@ export default {
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="sr-only">Search</span></button>
+            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
           <div class="uq-search-form__scope">
             <select id="search-scope" name="search-scope">
@@ -72,7 +72,7 @@ export default {
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button">Search</button>
+            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
         </div>
         <br>
@@ -83,7 +83,7 @@ export default {
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="sr-only">Search</span></button>
+            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
         </div>
         <br>
@@ -94,7 +94,7 @@ export default {
               <input id="search" type="search" name="search" placeholder="Search by keyword">
               <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
             </div>
-            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="sr-only">Search</span></button>
+            <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
           <div class="uq-search-form__scope">
             <select id="search-scope" name="search-scope">

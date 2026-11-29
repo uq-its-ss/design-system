@@ -1,4 +1,10 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import {
+  Meta,
+  Story,
+  Canvas,
+  Controls,
+  Source,
+} from "@storybook/addon-docs/blocks";
 import StatusBadge from "../../../.storybook/custom/components/StatusBadge";
 import * as SectionStories from "./section.stories";
 
@@ -27,6 +33,7 @@ description to introduce another set of components.
 Implement the markup structure below for the header.
 
 <Canvas of={SectionStories.Section} />
+<Controls of={SectionStories.Section} />
 
 ```html
 <div class="uq-section">

@@ -314,7 +314,7 @@
       }
 
       //TODO: Mixin for hiding styles - move from global into body?
-      @container search-input-container (width > 500px) {
+      @container search-input-container (width > 600px) {
         .uq-button {
           & .uq-icon {
             @include sr-only-mixin;
@@ -322,7 +322,7 @@
         }
       }
 
-      @container search-input-container not (width > 500px) {
+      @container search-input-container not (width > 600px) {
         .uq-button {
           & .uq-search-form__submit-label {
             @include sr-only-mixin;

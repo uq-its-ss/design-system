@@ -57,7 +57,7 @@ export default {
           </div>
           <div class="uq-search-form__scope">
             <select id="search-scope" name="search-scope">
-              <option value="1">https://www.about.uq.edu.au</option>
+              <option value="1">about.uq.edu.au</option>
               <option value="2">uq.edu.au</option>
             </select>
           </div>

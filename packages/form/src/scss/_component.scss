@@ -348,6 +348,10 @@
           -webkit-appearance: none;
           appearance: none;
         }
+
+        &:has(+ .uq-search-form__clear:not(.hidden)) {
+          padding-right: 3.5rem;
+        }
       }
     }
 

@@ -29,7 +29,7 @@ export const Section = {
     headingElement: "h2",
     link: `<a href="#">See more</a>`,
     description: "Description",
-    content: "",
+    content: "<p>Content</p>",
     shaded: false,
     noMargin: false,
   },

@@ -28,27 +28,6 @@ JIRA: ITSADSSD-XXXXX
 - [ ] @uqds/package-name
 - [ ] @uqds/another-package
 
-## Commit Message Format
-
-**⚠️ Important:** All commits must use [Conventional Commits](https://conventionalcommits.org/) format.
-
-**Examples:**
-
-```bash
-✅ feat(button): add disabled state variant
-✅ fix(header): correct keyboard navigation
-✅ feat(navigation)!: redesign API (BREAKING CHANGE)
-❌ ITSADSSD-71324 header updates  # Wrong format
-```
-
-**Multi-package commits:**
-
-- Different change types → use separate commits
-- Same change type → use most-affected package as scope
-- 3+ packages → use generic scope (core, components, etc.)
-
-See [CONTRIBUTING.md](../docs/CONTRIBUTING.md#commit-message-format) for details.
-
 ## Testing Checklist
 
 <!-- Check all that apply -->
@@ -102,3 +81,24 @@ Add `id: "unique-id"` to each navigation item:
 - [ ] Storybook examples updated (if applicable)
 - [ ] Accessibility requirements met
 - [ ] No unrelated changes included
+
+## Commit Message Format
+
+**⚠️ Important:** All commits must use [Conventional Commits](https://conventionalcommits.org/) format.
+
+**Examples:**
+
+```bash
+✅ feat(button): add disabled state variant
+✅ fix(header): correct keyboard navigation
+✅ feat(navigation)!: redesign API (BREAKING CHANGE)
+❌ ITSADSSD-71324 header updates  # Wrong format
+```
+
+**Multi-package commits:**
+
+- Different change types → use separate commits
+- Same change type → use most-affected package as scope
+- 3+ packages → use generic scope (core, components, etc.)
+
+See [CONTRIBUTING.md](../docs/CONTRIBUTING.md#commit-message-format) for details.

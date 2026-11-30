@@ -1,4 +1,4 @@
-# ADR 0001: Header Mutual Exclusion Coordinator
+# ADR 0005: Header Mutual Exclusion Coordinator
 
 **Status:** Accepted  
 **Date:** 2026-06-17  

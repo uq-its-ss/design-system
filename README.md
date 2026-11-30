@@ -69,7 +69,7 @@ Contents:
 
 ### Architecture
 
-- [ADR-0001: Release Documentation Strategy](./docs/adr/0001-release-documentation-strategy.md)
+- [ADR-0002: Release Documentation Strategy](./docs/adr/0002-release-documentation-strategy.md)
 
 ### Other
 

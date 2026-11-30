@@ -479,12 +479,12 @@ const headerRenderer = ({
           <div class="uq-header__search" id="uq-header__search">
             <div class="uq-header__search-container">
               <form class="uq-header__search-form" action="https://search.uq.edu.au/" method="get">
-                <fieldset class="uq-header__search-fieldset">
+                <div class="uq-header__search-fieldset">
                     <label class="uq-header__search-label" for="edit-q">Search term</label>
                     <input class="uq-header__search-input" type="text" id="edit-q" name="q" value="" maxlength="128" placeholder="Search by keyword" autocomplete="off">
                     <input type="hidden" value="${siteDomain}" name="as_sitesearch" id="edit-as_sitesearch-on"> 
                     <button class="uq-header__search-button" type="submit" name="op" value="Search"><span class="uq-header__search-button-label">Search</span></button>          
-                </fieldset>
+                </div>
               </form>
             </div>
           </div>

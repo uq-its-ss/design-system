@@ -497,7 +497,17 @@
 
     &-label {
       color: var(--uq-white);
-      display: none;
+      /* To be removed when Form is updated to use proper accessible labels */
+      /* Visually hide the label but keep it accessible to screen readers */
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
     }
 
     &-input {
@@ -536,7 +546,17 @@
       }
 
       &-label {
-        display: none;
+        /* To be removed when Form is updated to use proper accessible labels */
+        /* Visually hide the label but keep it accessible to screen readers */
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
       }
     }
   }

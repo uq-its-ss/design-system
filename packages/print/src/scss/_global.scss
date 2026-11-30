@@ -76,7 +76,7 @@
   /* 4. Typography & Readability
    -------------------------------------------------------------------------- */
   body {
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 11pt;
     line-height: 1.45;
   }
@@ -87,11 +87,15 @@
   h4,
   h5,
   h6 {
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: bold;
     line-height: 1.2;
     margin-top: 1.4em;
     margin-bottom: 0.4em;
+
+    /* prevent a heading from sitting alone at the bottom of a printed page separated from its first paragraph */
+    break-after: avoid;
+    page-break-after: avoid; /* Legacy fallback */
   }
 
   h1 {

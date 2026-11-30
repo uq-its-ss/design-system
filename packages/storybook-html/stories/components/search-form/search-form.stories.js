@@ -1,28 +1,22 @@
-import classNames from "classnames";
-import { searchInput } from "@uqds/form/src/js/search-input";
+import "./search-form.scss";
+import { SearchForm as SearchFormComponent } from "@uqds/search-form/src/js/main";
 import { initJs } from "../../../lib/initJs";
 
 export default {
-  title: "Components/Form/SearchInput",
+  title: "Components/Form/Search form",
   decorators: [
     (storyFn) =>
       initJs(storyFn, (component) => {
-        searchInput(component);
+        component.querySelectorAll(".uq-search-form").forEach((form) => {
+          new SearchFormComponent(form);
+        });
       }),
   ],
-  argTypes: {
-    label: "text",
-    placeholder: "text",
-    expand: "boolean",
+  parameters: {
+    layout: "padded",
   },
-  args: {
-    label: "Search",
-    placeholder: "Search by keyword",
-    expand: false,
-  },
-  render: ({ expand }) => {
-    return `
-    <div class="${classNames("uq-form uq-search-input", { "uq-search-input--expand": expand })}">
+  render: () => `
+    <form class="uq-form" role="search">
       <div style="padding: 2rem;">
         <div class="uq-search-form">
           <div class="uq-search-form__search">
@@ -104,14 +98,8 @@ export default {
           </div>
         </div>
       </div>
-    </div>`;
-  },
+    </form>
+  `,
 };
 
-export const SearchInput = {};
-
-export const Expand = {
-  args: {
-    expand: true,
-  },
-};
+export const SearchForm = {};

@@ -39,10 +39,6 @@
 
       //TODO: Mixin for hiding styles - move from global into body?
       @container search-form__search (width > 600px) {
-        .uq-search-form__scope {
-          min-width: 10rem;
-        }
-
         .uq-button {
           & .uq-icon {
             @include sr-only-mixin;
@@ -78,7 +74,7 @@
         }
 
         &:has(+ .uq-search-form__clear:not(.hidden)) {
-          padding-right: 3.5rem;
+          padding-right: 3rem;
         }
       }
     }
@@ -102,6 +98,7 @@
     &__scope {
       padding-top: core.$space-xxs;
       flex: 0 1 20%;
+      min-width: 10rem;
 
       > select {
         margin-top: 0;

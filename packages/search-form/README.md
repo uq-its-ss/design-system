@@ -37,6 +37,6 @@ document.querySelectorAll(".uq-search-form").forEach((form) => {
 ```shell
 @uqds/search-form
 ├─ @uqds/core
-└─ @uqds/icon
+└─ @uqds/form
    └─ @uqds/core
 ```

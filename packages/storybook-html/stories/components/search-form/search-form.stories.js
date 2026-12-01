@@ -23,7 +23,7 @@ export default {
             <div class="uq-search-form__input">
               <label class="sr-only" for="search">Search</label>
               <input id="search" type="search" name="search" placeholder="Search by keyword">
-              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
+              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--x"></span> <span class="sr-only">Clear</span></button>
             </div>
             <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
@@ -34,7 +34,7 @@ export default {
             <div class="uq-search-form__input">
               <label class="sr-only" for="search">Search</label>
               <input id="search" type="search" name="search" placeholder="Search by keyword">
-              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
+              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--x"></span> <span class="sr-only">Clear</span></button>
             </div>
             <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
@@ -45,7 +45,7 @@ export default {
             <div class="uq-search-form__input">
               <label class="sr-only" for="search">Search</label>
               <input id="search" type="search" name="search" placeholder="Search by keyword">
-              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
+              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--x"></span> <span class="sr-only">Clear</span></button>
             </div>
             <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
@@ -64,7 +64,7 @@ export default {
             <div class="uq-search-form__input">
               <label class="sr-only" for="search">Search</label>
               <input id="search" type="search" name="search" placeholder="Search by keyword">
-              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
+              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--x"></span> <span class="sr-only">Clear</span></button>
             </div>
             <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
@@ -75,7 +75,7 @@ export default {
             <div class="uq-search-form__input">
               <label class="sr-only" for="search">Search</label>
               <input id="search" type="search" name="search" placeholder="Search by keyword">
-              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
+              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--x"></span> <span class="sr-only">Clear</span></button>
             </div>
             <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>
@@ -86,7 +86,7 @@ export default {
             <div class="uq-search-form__input">
               <label class="sr-only" for="search">Search</label>
               <input id="search" type="search" name="search" placeholder="Search by keyword">
-              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--close"></span> <span class="sr-only">Clear</span></button>
+              <button class="uq-search-form__clear hidden"><span class="uq-icon uq-icon--standard--x"></span> <span class="sr-only">Clear</span></button>
             </div>
             <button type="submit" class="uq-button"><span class="uq-icon uq-icon--standard--search"></span> <span class="uq-search-form__submit-label">Search</span></button>
           </div>

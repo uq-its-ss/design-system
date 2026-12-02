@@ -8,13 +8,14 @@
     .uq-search-form {
       display: flex;
       flex-direction: row-reverse;
-      gap: 4px;
+      gap: 2px;
 
       .uq-search-form__scope {
         padding-top: 0;
       }
     }
   }
+
   .uq-search-form {
     &__search {
       container: search-form__search / inline-size;
@@ -24,11 +25,6 @@
       .uq-button {
         border-radius: 0 4px 4px 0;
         height: 3.25rem;
-
-        &:has(span.uq-icon) {
-          padding-left: core.$space-s;
-          padding-right: core.$space-s;
-        }
 
         span.uq-icon::before {
           width: core.$space-xl;
@@ -48,6 +44,9 @@
 
       @container search-form__search not (width > 600px) {
         .uq-button {
+          padding-left: core.$space-s;
+          padding-right: core.$space-s;
+
           & .uq-search-form__submit-label {
             @include sr-only-mixin;
           }

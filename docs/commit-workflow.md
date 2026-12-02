@@ -295,7 +295,7 @@ Your commits directly affect:
 
 - [Conventional Commits Specification](https://conventionalcommits.org/)
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — Full contribution guide
-- [Release Documentation Strategy](./adr/0001-release-documentation-strategy.md) — ADR explaining our approach
+- [Release Documentation Strategy](./adr/0002-release-documentation-strategy.md) — ADR explaining our approach
 
 ---
 

@@ -48,11 +48,15 @@
       flex: 1;
 
       > input[type="search"] {
+        background-color: core.$white;
         margin-top: 0;
         border-right: 0;
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
         height: 3.25rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
 
         &::-webkit-search-cancel-button,
         &::-webkit-search-decoration {

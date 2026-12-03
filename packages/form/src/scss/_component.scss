@@ -144,10 +144,6 @@
       border-color: core.$grey-400;
       background-color: core.$white;
       cursor: not-allowed;
-
-      &::placeholder {
-        color: core.$grey-900;
-      }
     }
   }
 

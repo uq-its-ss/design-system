@@ -55,6 +55,7 @@
     "@uqds/previous-next": "^4.0.8-alpha.1",
     "@uqds/profile": "^1.0.4-alpha.0",
     "@uqds/progression": "^4.0.3-alpha.0",
+    "@uqds/search-form": "^0.0.0",
     "@uqds/sections": "^4.0.4-alpha.1",
     "@uqds/site-header": "^7.0.8-alpha.1",
     "@uqds/social": "^6.0.3-alpha.0",

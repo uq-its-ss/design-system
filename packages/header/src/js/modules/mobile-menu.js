@@ -8,6 +8,10 @@
  * Isolates external SlideMenu dependency for easier maintenance
  */
 
+// Slightly longer than the 0.3s slide transition in _component.scss
+const TRANSITION_MS = 350;
+const ACTIVE_LIST_CLASS = "slide-menu__submenu--active";
+
 export class MobileMenuModule {
   /**
    * Creates a new MobileMenuModule instance
@@ -20,6 +24,8 @@ export class MobileMenuModule {
     this.slideMenu = null;
     this.menuElement = null;
     this.menuToggle = null;
+    this.syncTimer = null;
+    this.menuInertTimer = null;
     this.init();
   }
 
@@ -42,6 +48,239 @@ export class MobileMenuModule {
     this.initScrollReset();
     this.initToggleButton();
     this.enhanceBackButtons();
+    this.initAccessibility();
+  }
+
+  /**
+   * Initialize accessibility behavior for the SlideMenu
+   * Exposes controls as buttons, hides unreachable menu levels from keyboard and
+   * assistive technology, manages focus between levels, and marks the current page
+   * @private
+   */
+  initAccessibility() {
+    this.enhanceControls();
+    this.markCurrentPage();
+
+    this.menuElement.addEventListener(
+      "click",
+      (e) => this.handleControlClick(e),
+      true,
+    );
+    this.menuElement.addEventListener("sm.open", () => this.handleMenuOpen());
+    this.menuElement.addEventListener("sm.close", () => this.handleMenuClose());
+
+    // The menu starts closed
+    this.setInert(this.menuElement, true);
+    this.syncLevels();
+  }
+
+  /**
+   * Toggle the inert attribute (removes element from tab order and accessibility tree)
+   * @param {HTMLElement} el - Element to update
+   * @param {boolean} inert - Whether the element should be inert
+   * @private
+   */
+  setInert(el, inert) {
+    el.toggleAttribute("inert", inert);
+  }
+
+  /**
+   * Give submenu triggers and back controls button semantics.
+   * SlideMenu binds its handlers to the generated anchors, so they are kept as
+   * anchors and exposed with role="button" rather than being replaced.
+   * @private
+   */
+  enhanceControls() {
+    const controls = [
+      ...this.menuElement.querySelectorAll(".slide-menu__backlink"),
+      ...Array.from(this.menuElement.querySelectorAll("a")).filter((a) =>
+        this.isSubmenuTrigger(a),
+      ),
+    ];
+
+    controls.forEach((control) => {
+      control.setAttribute("role", "button");
+      if (!control.hasAttribute("tabindex")) {
+        control.setAttribute("tabindex", "0");
+      }
+      if (this.isSubmenuTrigger(control)) {
+        control.setAttribute("aria-expanded", "false");
+      } else {
+        // Keeps the visible title inside the accessible name (WCAG 2.5.3)
+        control.setAttribute(
+          "aria-label",
+          `Back to ${control.textContent.trim()}`,
+        );
+      }
+
+      control.addEventListener("keydown", (e) => {
+        // Anchors with an href already activate on Enter; Space needs help
+        const isSpace = e.key === " " || e.key === "Spacebar";
+        const isEnter = e.key === "Enter" && !control.hasAttribute("href");
+        if (isSpace || isEnter) {
+          e.preventDefault();
+          control.click();
+        }
+      });
+    });
+  }
+
+  /**
+   * Whether an anchor opens a submenu
+   * @param {HTMLElement} el - Element to test
+   * @returns {boolean}
+   * @private
+   */
+  isSubmenuTrigger(el) {
+    return (
+      el.tagName === "A" &&
+      !el.classList.contains("slide-menu__backlink") &&
+      Boolean(el.parentElement && el.parentElement.querySelector(":scope > ul"))
+    );
+  }
+
+  /**
+   * Expose the current page to assistive technology
+   * Only the exact current page (.is-active) receives aria-current
+   * @private
+   */
+  markCurrentPage() {
+    this.menuElement.querySelectorAll("a").forEach((link) => {
+      if (link.classList.contains("is-active")) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  /**
+   * The list currently shown to the user (root list or the deepest open submenu)
+   * @returns {HTMLElement|null}
+   * @private
+   */
+  getVisibleList() {
+    const root = this.menuElement.querySelector(".slide-menu__slider > ul");
+    const level = this.slideMenu ? this.slideMenu.level : 0;
+    if (level === 0 || !root) return root;
+
+    // SlideMenu's active class isn't reliable for indexing (auto-open also marks
+    // the root list), so match the list whose nesting depth equals the level.
+    const depth = (list) => {
+      let count = 0;
+      for (
+        let el = list.parentElement.closest("ul");
+        el && root.contains(el);
+        el = el.parentElement.closest("ul")
+      ) {
+        count += 1;
+      }
+      return count;
+    };
+    const open = Array.from(
+      this.menuElement.querySelectorAll(`.${ACTIVE_LIST_CLASS}`),
+    );
+    return open.find((list) => list !== root && depth(list) === level) || root;
+  }
+
+  /**
+   * Make only the visible level reachable and keep aria-expanded in step
+   * @private
+   */
+  syncLevels() {
+    const visibleList = this.getVisibleList();
+    if (!visibleList) return;
+
+    this.menuElement.querySelectorAll("li").forEach((li) => {
+      const inVisibleList = li.parentElement === visibleList;
+      const hostsVisibleList = li.contains(visibleList);
+
+      if (inVisibleList || hostsVisibleList) {
+        this.setInert(li, false);
+        // A host item's own control belongs to the previous (off-screen) level
+        Array.from(li.children).forEach((child) => {
+          if (child.tagName !== "UL")
+            this.setInert(child, hostsVisibleList && !inVisibleList);
+        });
+      } else {
+        this.setInert(li, true);
+      }
+    });
+
+    this.menuElement.querySelectorAll("a").forEach((link) => {
+      if (this.isSubmenuTrigger(link)) {
+        const submenu = link.parentElement.querySelector(":scope > ul");
+        link.setAttribute(
+          "aria-expanded",
+          String(submenu.classList.contains(ACTIVE_LIST_CLASS)),
+        );
+      }
+    });
+  }
+
+  /**
+   * Re-sync levels once the slide transition has finished, so content
+   * doesn't vanish mid-animation. Everything stays reachable until then.
+   * @param {Function} [afterSync] - Runs after the levels are synced (e.g. to move focus)
+   * @private
+   */
+  scheduleSync(afterSync) {
+    clearTimeout(this.syncTimer);
+    this.menuElement
+      .querySelectorAll("li[inert], li > [inert]")
+      .forEach((el) => this.setInert(el, false));
+
+    this.syncTimer = setTimeout(() => {
+      this.syncLevels();
+      if (afterSync) afterSync();
+    }, TRANSITION_MS);
+  }
+
+  /**
+   * Move focus for submenu navigation and schedule the level sync
+   * Runs before SlideMenu's own handlers so isAnimating is still accurate
+   * @param {MouseEvent} e - Click event
+   * @private
+   */
+  handleControlClick(e) {
+    const control = e.target.closest("a");
+    if (!control || !this.slideMenu || this.slideMenu.isAnimating) return;
+
+    if (control.classList.contains("slide-menu__backlink")) {
+      if (this.slideMenu.level === 0) return;
+      const trigger =
+        this.getVisibleList().parentElement.querySelector(":scope > a");
+      this.scheduleSync(() => trigger && trigger.focus());
+    } else if (this.isSubmenuTrigger(control)) {
+      control.setAttribute("aria-expanded", "true");
+      this.scheduleSync(() => {
+        const backControl = this.getVisibleList().querySelector(
+          ".slide-menu__backlink",
+        );
+        if (backControl) backControl.focus();
+      });
+    }
+  }
+
+  /**
+   * Make the menu reachable immediately when it starts opening
+   * @private
+   */
+  handleMenuOpen() {
+    clearTimeout(this.menuInertTimer);
+    this.setInert(this.menuElement, false);
+    this.scheduleSync();
+  }
+
+  /**
+   * Remove the menu from the tab order and accessibility tree after it slides out
+   * @private
+   */
+  handleMenuClose() {
+    clearTimeout(this.menuInertTimer);
+    this.menuInertTimer = setTimeout(() => {
+      if (!this.slideMenu.isOpen) this.setInert(this.menuElement, true);
+    }, TRANSITION_MS);
   }
 
   /**

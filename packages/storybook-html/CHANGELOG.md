@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.2.1-alpha.0](https://github.com/uq-its-ss/design-system/compare/storybook-html%408.2.0...storybook-html%408.2.1-alpha.0) (2026-12-06)
+
+- **section:** updated the sections args ([04596d8](https://github.com/uq-its-ss/design-system/commit/04596d8f22d503bfbc0c40c9098f6633fb00ba4e))
+
 ## [8.2.0](https://github.com/uq-its-ss/design-system/compare/storybook-html%408.2.0-alpha.0...storybook-html%408.2.0) (2026-10-30)
 
 **Note:** Version bump only for package storybook-html

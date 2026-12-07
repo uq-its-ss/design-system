@@ -1,4 +1,4 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
 import StatusBadge from "../../../.storybook/custom/components/StatusBadge";
 import * as SectionStories from "./section.stories";
 
@@ -28,17 +28,7 @@ Implement the markup structure below for the header.
 
 <Canvas of={SectionStories.Section} />
 
-```html
-<div class="uq-section">
-  <div class="uq-section__header">
-    <h2 class="uq-section__title">Title</h2>
-    <div class="uq-section__description">
-      <p>Description</p>
-    </div>
-  </div>
-  <!-- Section content markup -->
-</div>
-```
+<Controls of={SectionStories.Section} />
 
 ### Shaded
 

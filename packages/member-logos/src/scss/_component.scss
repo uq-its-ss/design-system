@@ -2,19 +2,13 @@
 @use "global" as *;
 
 .uq-member-logos {
-  background-color: var(--uq-white);
-  color: var(--uq-grey-900);
-  font-family: var(--uq-font);
-  font-size: var(--uq-font-size-m);
-  font-weight: var(--uq-font-weight-normal);
-  line-height: var(--uq-line-height-long);
+  position: relative;
 
   &__inner {
-    width: 100%;
-    max-width: 1204px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: var(--uq-space-l);
+    position: relative;
+    max-width: 1188px;
+    margin: 0 auto;
+    padding: 0 var(--uq-space-l);
   }
 
   &__title {
@@ -23,32 +17,35 @@
 
   &__list {
     display: flex;
-    flex-wrap: wrap;
+    flex-flow: row wrap;
     align-items: center;
-    gap: var(--uq-space-l);
+    gap: 3rem;
     list-style: none;
     margin: var(--uq-space-none);
     padding: var(--uq-space-none);
+
+    @media #{core.$screen-md-up} {
+      gap: 3rem 6.5rem;
+    }
   }
 
   &__item {
+    flex-grow: 1;
     margin: var(--uq-space-none);
     padding: var(--uq-space-none);
   }
 
   &__link {
-    display: inline-block;
+    opacity: 0.6;
+    // width: 100%;
+
+    &:hover {
+      opacity: 1;
+      background: none;
+    }
   }
 
   &__logo {
-    display: block;
-    height: 3rem;
-    width: auto;
-    max-width: 100%;
-  }
-
-  // Alternative background variant
-  &--grey {
-    background-color: var(--uq-grey-50);
+    // width: 100%;
   }
 }

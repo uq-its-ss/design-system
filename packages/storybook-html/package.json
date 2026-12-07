@@ -29,6 +29,7 @@
     "@uqds/accordion": "^7.0.8",
     "@uqds/acknowledgement": "^0.1.5",
     "@uqds/alert": "^7.0.11",
+    "@uqds/member-logos": "^1.0.0",
     "@uqds/app-maps": "^4.0.7",
     "@uqds/avatar": "^1.0.4",
     "@uqds/blockquote": "^6.0.3",

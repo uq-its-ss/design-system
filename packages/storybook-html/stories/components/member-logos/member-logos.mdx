@@ -1,0 +1,23 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import StatusBadge from "../../../.storybook/custom/components/StatusBadge";
+import * as MemberLogosStories from "./member-logos.stories";
+
+<Meta of={MemberLogosStories} />
+
+# Member logos
+
+<StatusBadge.Review /> [Check for open
+issues](https://github.com/uq-its-ss/design-system/issues)
+
+## Overview
+
+The member logos component displays a list of linked logos, for example partner or member organisations.
+
+<Canvas of={MemberLogosStories.MemberLogos} />
+<Controls of={MemberLogosStories.MemberLogos} />
+
+## Examples
+
+### Grey background
+
+<Canvas of={MemberLogosStories.MemberLogosGrey} />

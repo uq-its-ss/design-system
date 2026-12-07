@@ -1,0 +1,54 @@
+@use "@uqds/core/src/scss/global" as core;
+@use "global" as *;
+
+.uq-member-logos {
+  background-color: var(--uq-white);
+  color: var(--uq-grey-900);
+  font-family: var(--uq-font);
+  font-size: var(--uq-font-size-m);
+  font-weight: var(--uq-font-weight-normal);
+  line-height: var(--uq-line-height-long);
+
+  &__inner {
+    width: 100%;
+    max-width: 1204px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--uq-space-l);
+  }
+
+  &__title {
+    margin: var(--uq-space-none) var(--uq-space-none) var(--uq-space-m);
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--uq-space-l);
+    list-style: none;
+    margin: var(--uq-space-none);
+    padding: var(--uq-space-none);
+  }
+
+  &__item {
+    margin: var(--uq-space-none);
+    padding: var(--uq-space-none);
+  }
+
+  &__link {
+    display: inline-block;
+  }
+
+  &__logo {
+    display: block;
+    height: 3rem;
+    width: auto;
+    max-width: 100%;
+  }
+
+  // Alternative background variant
+  &--grey {
+    background-color: var(--uq-grey-50);
+  }
+}

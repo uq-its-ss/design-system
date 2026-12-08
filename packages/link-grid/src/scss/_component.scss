@@ -7,6 +7,10 @@
   margin: 0;
   padding: 0;
 
+  &.uq-grid {
+    gap: 0 2rem;
+  }
+
   &--target-3x {
     column-gap: var(--layout-gap);
     // 1 column by default, growing to 2 then 3 as the grid itself widens (max 3)
@@ -15,10 +19,13 @@
       minmax(max(12.813rem, calc((100% - 2 * var(--layout-gap)) / 3)), 1fr)
     );
   }
+
   &__item {
     list-style: none;
     margin: 0;
+    border-top: 1px solid var(--uq-grey-300);
     border-bottom: 1px solid var(--uq-grey-300);
+    margin: -1px 0 0 0;
 
     &:hover {
       background-color: var(--uq-grey-50);

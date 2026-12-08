@@ -23,6 +23,14 @@ The relationship between exclusive toggles where only one can be active at a tim
 
 **Rule**: Opening ANY toggle closes ALL others.
 
+### Menu Level
+
+One screen of the Mobile Menu: the root list, or a single open submenu. Only the visible Menu Level is reachable by keyboard and assistive technology; parent levels and the closed menu are not.
+
+### Current Page
+
+The single Mobile Menu link for the page being viewed. It is conveyed to assistive technology, not just visually.
+
 ### Coordinator
 
 The Header class acts as the central coordinator for mutual exclusion. Each module receives an `onOpening` callback at construction that triggers the coordinator to close all other toggles before the module opens itself.

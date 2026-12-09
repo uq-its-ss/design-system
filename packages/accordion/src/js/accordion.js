@@ -168,14 +168,14 @@ class accordion {
       let id = this.hash.slice(1);
       try {
         id = decodeURIComponent(id);
-      } catch (e) {
+      } catch {
         // Malformed escape sequence; use the raw value.
       }
 
       const hashSelectedContent = id
         ? document.querySelector(
-          `#${CSS.escape(id)}.${this.className}__content`,
-        )
+            `#${CSS.escape(id)}.${this.className}__content`,
+          )
         : null;
 
       if (hashSelectedContent) {

@@ -301,4 +301,4 @@ Your commits directly affect:
 
 ## Questions?
 
-Contact the ADS-UI team or see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Contact the ADS-UI team or see [CONTRIBUTING.md](./CONTRIBUTING.md).

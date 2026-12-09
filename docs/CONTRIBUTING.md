@@ -28,7 +28,7 @@ npm install
 npm run storybook
 ```
 
-See [Setup Instructions](./docs/setup-instructions.md) for detailed setup.
+See [Setup Instructions](./setup-instructions.md) for detailed setup.
 
 ---
 

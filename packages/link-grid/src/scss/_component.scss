@@ -9,9 +9,9 @@
 
   &__item {
     /* required to remove existing li styling */
-    margin: 0;
+    margin: -1px 0 0 0;
     padding: 0;
-
+    border-top: 1px solid var(--uq-grey-300);
     border-bottom: 1px solid var(--uq-grey-300);
 
     &:hover {

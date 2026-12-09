@@ -415,6 +415,16 @@ $spacing-sizes: (
   @include -base-styles;
 }
 
+//Screen reader utility classes
+.sr-only-focusable:not(:focus):not(:focus-within):not(caption),
+.sr-only:not(caption) {
+  position: absolute !important;
+}
+.sr-only,
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  @include core.sr-only;
+}
+
 // Print styles
 @media print {
   // Print utilities

@@ -1,0 +1,186 @@
+@use "@uqds/core/src/scss/global" as core;
+@use "global" as *;
+
+.uq-form {
+  container: uq-form / inline-size;
+
+  .uq-search-form {
+    &__search {
+      container: search-form__search / inline-size;
+      display: flex;
+      flex: 1;
+
+      .uq-button {
+        border-radius: 0 4px 4px 0;
+        height: 3.25rem;
+
+        span.uq-icon::before {
+          width: core.$space-xl;
+          height: core.$space-xl;
+          margin: -0.25rem;
+        }
+      }
+
+      //TODO: Mixin for hiding styles - move from global into body?
+      @container search-form__search (width > 600px) {
+        .uq-button {
+          & .uq-icon {
+            @include core.sr-only;
+          }
+        }
+      }
+
+      @container search-form__search not (width > 600px) {
+        .uq-button {
+          padding-left: core.$space-s;
+          padding-right: core.$space-s;
+
+          & .uq-search-form__submit-label {
+            @include core.sr-only;
+          }
+        }
+      }
+    }
+
+    &__input {
+      position: relative;
+      display: inline-flex;
+      flex: 1;
+
+      > input[type="search"] {
+        background-color: core.$white;
+        margin-top: 0;
+        border-right: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        height: 3.25rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &::-webkit-search-cancel-button,
+        &::-webkit-search-decoration {
+          -webkit-appearance: none;
+          appearance: none;
+        }
+
+        &:has(+ .uq-search-form__clear:not(.hidden)) {
+          padding-right: 3rem;
+        }
+      }
+    }
+
+    &__clear {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 3.25rem;
+      width: 3.25rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: none; /* Hidden by default */
+
+      &:not(.hidden) {
+        display: block;
+      }
+    }
+
+    &__scope {
+      padding-top: 2px;
+      flex: 0 1 20%;
+      min-width: 10rem;
+
+      > select {
+        margin-top: 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        height: 3.25rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    &:focus-within {
+      outline: 4px solid core.$utility-500;
+      border-radius: 4px;
+    }
+
+    input:where(:not([type="checkbox"], [type="radio"])),
+    select {
+      &:focus,
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    &:has(.uq-search-form__scope) {
+      .uq-search-form__input input {
+        border-bottom-left-radius: 0;
+      }
+
+      .uq-button {
+        border-bottom-right-radius: 0;
+      }
+    }
+
+    &--on-purple {
+      input:not([type="checkbox"], [type="radio"]),
+      select {
+        border: 0;
+      }
+
+      .uq-button {
+        background-color: core.$purple-50;
+        border-color: core.$purple-50;
+        color: core.$purple-500;
+
+        &::before,
+        .uq-icon::before {
+          filter: core.$filter-primary;
+        }
+
+        &:hover {
+          background-color: core.$purple-500;
+          border-color: core.$white;
+          color: core.$white;
+
+          &::before,
+          .uq-icon::before {
+            filter: core.$filter-white;
+          }
+        }
+      }
+    }
+  }
+
+  @container uq-form (width > 600px) {
+    .uq-search-form {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 2px;
+
+      .uq-search-form__scope {
+        padding-top: 0;
+
+        > select {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+          border-top-left-radius: 4px;
+        }
+      }
+
+      &:has(.uq-search-form__scope) {
+        .uq-search-form__input input {
+          border-bottom-left-radius: 0;
+          border-top-left-radius: 0;
+        }
+
+        .uq-button {
+          border-bottom-right-radius: 4px;
+        }
+      }
+    }
+  }
+}

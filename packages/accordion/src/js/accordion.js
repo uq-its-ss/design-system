@@ -165,9 +165,18 @@ class accordion {
 
     // Scroll to hash (param string) selected accordion
     if (this.hash && this.hash !== "") {
-      const hashSelectedContent = document.querySelector(
-        `${this.hash}.${this.className}__content`,
-      );
+      let id = this.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch (e) {
+        // Malformed escape sequence; use the raw value.
+      }
+
+      const hashSelectedContent = id
+        ? document.querySelector(
+          `#${CSS.escape(id)}.${this.className}__content`,
+        )
+        : null;
 
       if (hashSelectedContent) {
         // Only apply classes on load when linking directly to an accordion item.

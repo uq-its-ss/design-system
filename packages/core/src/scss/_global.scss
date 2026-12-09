@@ -97,7 +97,7 @@
   background-color: colour-constants.$grey-700;
 }
 
-%sr-only {
+@mixin sr-only {
   position: absolute;
   width: 1px;
   height: 1px;

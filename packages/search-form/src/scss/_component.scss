@@ -25,7 +25,7 @@
       @container search-form__search (width > 600px) {
         .uq-button {
           & .uq-icon {
-            @extend %sr-only;
+            @include core.sr-only;
           }
         }
       }
@@ -36,7 +36,7 @@
           padding-right: core.$space-s;
 
           & .uq-search-form__submit-label {
-            @extend %sr-only;
+            @include core.sr-only;
           }
         }
       }

@@ -13,6 +13,16 @@ This changelog aggregates stable releases only. For alpha releases and detailed 
 
 **Released:** 2026-12-10
 
+<!-- Auto-generated release - draft was not found -->
+
+See per-package CHANGELOGs for details.
+
+---
+
+## Release: 2026-12-10
+
+**Released:** 2026-12-10
+
 <!-- Add your manual summary here -->
 
 Created link-grid component which replaces deprecated grid-of-links behaviour.

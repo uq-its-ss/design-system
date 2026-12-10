@@ -7,7 +7,7 @@ Thank you for contributing to the UQ Design System! This guide will help you und
 - [Getting Started](#getting-started)
 - [Commit Message Format](#commit-message-format)
 - [Pull Request Process](#pull-request-process)
-- [Release Process](#release-process)
+- [Releases](#releases)
 
 ---
 
@@ -282,74 +282,16 @@ None / [Describe breaking changes and migration steps]
 
 ---
 
-## Release Process
+## Releases
 
-We publish two types of releases:
+Releases are handled by system maintainers and are documented separately in [RELEASING.md](./RELEASING.md). As a contributor, you don't need to publish anything — just make sure your commits and PR title follow the conventional format, since they determine package versions and changelog entries:
 
-### Alpha Releases (Master Branch)
+- `feat(button):` → MINOR bump
+- `fix(header):` → PATCH bump
+- `feat(card)!:` → MAJOR bump
+- `chore(button):` → no bump (not in changelog)
 
-**Trigger:** Automatic on every merge to `master`
-
-**Process:**
-
-- Fully automated (no human intervention)
-- Version: `v1.2.3-alpha.0`, `v1.2.3-alpha.1`, etc.
-- Published to npm with `@alpha` tag
-- Per-package CHANGELOGs updated
-- No GitHub Release created
-
-**Install alpha:**
-
-```bash
-npm install @uqds/button@alpha
-```
-
-### Stable Releases (Releases Branch)
-
-**Trigger:** PR merged to `releases` branch
-
-**Process:**
-
-1. Draft GitHub Release created (when PR opens)
-2. Lerna calculates version bumps (dry run)
-3. Manual approval required (GitHub issue)
-4. **Human edits draft release** (add summary, highlights, migration notes)
-5. Approval granted via issue comment
-6. Packages published to npm with `@latest` tag
-7. GitHub Release published (with your manual summary)
-8. Root CHANGELOG.md auto-generated from release
-9. Per-package CHANGELOGs updated
-
-**Release naming:** Date-based (e.g., "Release: 2026-08-31")
-
-**Breaking changes:** Include inline migration notes in release summary
-
-### Commit Discipline
-
-Since we use conventional commits for automated versioning:
-
-- ✅ `feat(button):` → button gets MINOR bump (1.0.0 → 1.1.0)
-- ✅ `fix(header):` → header gets PATCH bump (1.0.0 → 1.0.1)
-- ✅ `feat(card)!:` → card gets MAJOR bump (1.0.0 → 2.0.0)
-- ❌ `chore(button):` → button gets NO bump (not in changelog)
-
-**Why this matters:** Bad commit messages = incorrect versions + missing changelog entries
-
-### Troubleshooting a Failed Publish
-
-`lerna publish` bumps versions, commits, tags, and pushes to git **before** it publishes to npm. If the npm publish step fails partway (auth, network, registry issue), the git commit/tag/push has already landed on the branch with no corresponding npm package.
-
-**Recovery:** run the following to publish the already-tagged versions without re-bumping:
-
-```bash
-npx lerna publish from-git --yes
-```
-
-See [ADR-0003](./adr/0003-publish-failure-recovery.md) for why this is a manual step rather than an automated retry.
-
-### npm Version Requirement (OIDC Trusted Publishing)
-
-Publishing uses npm's [Trusted Publishing](https://docs.npmjs.com/generating-provenance-statements) (OIDC), which requires **npm ≥ 11.5.1**. The workflow does not pin an npm version — it relies on whatever ships bundled with the `node-version: '24'` runner image. If a future Node 24.x patch ships an older npm, or if the workflow filename changes (npm's Trusted Publisher config is scoped to the exact repo + workflow path), publishing will fail with an OIDC/auth error rather than an obvious version-mismatch message. If publish fails with an unexplained auth error, check `npm --version` in the workflow logs first.
+Merges to `master` publish automatically as `@alpha` versions.
 
 ---
 
@@ -359,7 +301,7 @@ Publishing uses npm's [Trusted Publishing](https://docs.npmjs.com/generating-pro
 - [Testing Guide](./testing/testing-linting.md)
 - [Creating a Package](./create-a-package.md)
 - [Using Storybook](./using-storybook.md)
-- [Release Documentation Strategy](./adr/0002-release-documentation-strategy.md)
+- [Releasing (maintainers)](./RELEASING.md)
 
 ---
 

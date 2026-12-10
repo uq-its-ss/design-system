@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [9.0.0-alpha.0](https://github.com/uq-its-ss/design-system/compare/storybook-html%408.2.1-alpha.0...storybook-html%409.0.0-alpha.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+- **layout:** `.uq-grid` now uses dynamic auto-fit columns, so
+  existing grid layouts will change appearance across viewports.
+
+- **deps:** bump katex and mermaid ([e687db3](https://github.com/uq-its-ss/design-system/commit/e687db37c565bb858454603508d129246331c1ff))
+- **layout:** updated examples ([dd3f6aa](https://github.com/uq-its-ss/design-system/commit/dd3f6aa43ece649dd0011d9746d87bb942f22c25))
+- **link-grid:** example update ([89343ab](https://github.com/uq-its-ss/design-system/commit/89343abb1b92a61cf1face47fab5a960e71ad493))
+- **link-grid:** first pass at column setup ([7009644](https://github.com/uq-its-ss/design-system/commit/70096443aba1a53783dca0e5ecd4c9aa5c99bfd1))
+- **link-grid:** removed icon and classnames ref ([db1e779](https://github.com/uq-its-ss/design-system/commit/db1e7791160cba5d0f3bfb155c3022b777e4788b))
+- **link-grid:** updated grid examples ([ae6bc43](https://github.com/uq-its-ss/design-system/commit/ae6bc432230377feaec6c71b62acd4141406da12))
+
+### 🚀 Features
+
+- **layout:** added list handling ([90d2bb0](https://github.com/uq-its-ss/design-system/commit/90d2bb08f147b18bb9f84f1655e5ae7477292e10))
+- **layout:** update `.uq-grid` auto-fit behavior and modifier logic ([9817bf6](https://github.com/uq-its-ss/design-system/commit/9817bf6c20a9513f4a3b7c46932246ced5c67273))
+- **link-grid:** removed layout style and replaced with uq-grid ([d3b73a8](https://github.com/uq-its-ss/design-system/commit/d3b73a8698fb1b2081f3bc266ecd4b1918a8f628))
+
+### 🐛 Bug Fixes
+
+- **link-grid:** add border fix, clean up testing stories ([7fd6aa1](https://github.com/uq-its-ss/design-system/commit/7fd6aa154b86043e1ea95d402337371a89478b66))
+- **link-grid:** initial setup ([dbb975c](https://github.com/uq-its-ss/design-system/commit/dbb975c75bdc7df5ca03a16348890c437a4a88b8))
+
+## [8.2.1-alpha.0](https://github.com/uq-its-ss/design-system/compare/storybook-html%408.2.0...storybook-html%408.2.1-alpha.0) (2026-12-06)
+
+- **section:** updated the sections args ([04596d8](https://github.com/uq-its-ss/design-system/commit/04596d8f22d503bfbc0c40c9098f6633fb00ba4e))
+
 ## [8.2.0](https://github.com/uq-its-ss/design-system/compare/storybook-html%408.2.0-alpha.0...storybook-html%408.2.0) (2026-10-30)
 
 **Note:** Version bump only for package storybook-html

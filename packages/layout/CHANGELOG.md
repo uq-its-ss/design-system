@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.0.0-alpha.0](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Flayout%407.0.3...%40uqds%2Flayout%408.0.0-alpha.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+- **layout:** `.uq-grid` now uses dynamic auto-fit columns, so
+  existing grid layouts will change appearance across viewports.
+
+- **grid:** adjusted base size ([507e276](https://github.com/uq-its-ss/design-system/commit/507e2769a98123f56bd4b34e7647088aeac551a5))
+- **layout:** Included pane component ([b98a232](https://github.com/uq-its-ss/design-system/commit/b98a232886be307a61bfb5b75fb1c26850ce0806))
+
+### 🚀 Features
+
+- **layout:** added list handling ([90d2bb0](https://github.com/uq-its-ss/design-system/commit/90d2bb08f147b18bb9f84f1655e5ae7477292e10))
+- **layout:** update `.uq-grid` auto-fit behavior and modifier logic ([9817bf6](https://github.com/uq-its-ss/design-system/commit/9817bf6c20a9513f4a3b7c46932246ced5c67273))
+
 ## [7.0.3](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Flayout%407.0.3-alpha.1...%40uqds%2Flayout%407.0.3) (2026-09-18)
 
 **Note:** Version bump only for package @uqds/layout

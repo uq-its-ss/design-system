@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.8-alpha.0](https://github.com/uq-its-ss/design-system/compare/storybook-react%402.1.7...storybook-react%402.1.8-alpha.0) (2026-12-10)
+
+**Note:** Version bump only for package storybook-react
+
 ## [2.1.7](https://github.com/uq-its-ss/design-system/compare/storybook-react%402.1.7-alpha.0...storybook-react%402.1.7) (2026-10-27)
 
 - **deps-dev:** bump storybook from 10.6.0 to 10.6.2 ([423ff76](https://github.com/uq-its-ss/design-system/commit/423ff76f6e402315c1e9936d663a707698073296))

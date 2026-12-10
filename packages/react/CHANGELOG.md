@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.11](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Freact%402.0.11-alpha.0...%40uqds%2Freact%402.0.11) (2026-12-10)
+
+**Note:** Version bump only for package @uqds/react
+
 ## [2.0.11-alpha.0](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Freact%402.0.10...%40uqds%2Freact%402.0.11-alpha.0) (2026-12-10)
 
 **Note:** Version bump only for package @uqds/react

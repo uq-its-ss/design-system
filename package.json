@@ -106,7 +106,7 @@
     "prepare": "husky"
   },
   "engines": {
-    "node": ">=24.15.0",
+    "node": ">=24",
     "npm": ">=10"
   },
   "browserslist": [

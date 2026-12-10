@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.0.0](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Flayout%408.0.0-alpha.0...%40uqds%2Flayout%408.0.0) (2026-12-10)
+
+**Note:** Version bump only for package @uqds/layout
+
 ## [8.0.0-alpha.0](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Flayout%407.0.3...%40uqds%2Flayout%408.0.0-alpha.0) (2026-12-10)
 
 ### ⚠ BREAKING CHANGES

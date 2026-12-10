@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.1.0](https://github.com/uq-its-ss/design-system/compare/%40uqds%2Flink-grid%400.1.0-alpha.0...%40uqds%2Flink-grid%400.1.0) (2026-12-10)
+
+**Note:** Version bump only for package @uqds/link-grid
+
 ## 0.1.0-alpha.0 (2026-12-10)
 
 - **link-grid:** first pass at column setup ([7009644](https://github.com/uq-its-ss/design-system/commit/70096443aba1a53783dca0e5ecd4c9aa5c99bfd1))

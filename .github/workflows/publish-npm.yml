@@ -5,6 +5,9 @@ on:
     branches:
       - master
       - releases
+    # CHANGELOG.md-only pushes (from release-changelog.yml) must not retrigger a publish
+    paths-ignore:
+      - CHANGELOG.md
   pull_request:
     branches:
       - releases
@@ -255,6 +258,8 @@ jobs:
     runs-on: ubuntu-latest
     # This condition prevents the workflow running FOR the Lerna publish commit itself
     if: ${{ github.event_name == 'push' && ! startsWith(github.event.head_commit.message, 'chore(release)') }}
+    outputs:
+      release_tag: ${{ steps.release-info.outputs.tag }}
     permissions:
       id-token: write       # Required for OIDC authentication with NPM
       contents: write       # Required for git operations (tags, commits)
@@ -413,8 +418,12 @@ jobs:
             echo "No draft release located - generated a new tag: $RELEASE_TAG"
           fi
           
+          # Same title rule as the draft job: date plus any .N tag suffix
+          RELEASE_TITLE="Release: ${RELEASE_DATE}${RELEASE_TAG#release-${RELEASE_DATE}}"
+
           echo "tag=${RELEASE_TAG}" >> $GITHUB_OUTPUT
           echo "date=${RELEASE_DATE}" >> $GITHUB_OUTPUT
+          echo "title=${RELEASE_TITLE}" >> $GITHUB_OUTPUT
 
       - name: "🔢 Refresh package versions in draft release"
         if: ${{ github.ref_name == 'releases' }}
@@ -567,43 +576,13 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 tag_name: '${{ steps.release-info.outputs.tag }}',
-                name: 'Release: ${{ steps.release-info.outputs.date }}',
+                name: '${{ steps.release-info.outputs.title }}',
                 body: '<!-- Auto-generated release - draft was not found -->\n\nSee per-package CHANGELOGs for details.',
                 draft: false,
                 prerelease: false
               });
               console.log(`Created new release: ${newRelease.html_url}`);
             }
-
-      - name: "📄 Generate root CHANGELOG.md"
-        if: ${{ github.ref_name == 'releases' }}
-        env:
-          GH_TOKEN: ${{ secrets.UQDS_PERSONAL_ACCESS_TOKEN }}
-          EXPECTED_RELEASE_TAG: ${{ steps.release-info.outputs.tag }}
-        run: |
-          # Generate CHANGELOG.md from all GitHub Releases. EXPECTED_RELEASE_TAG
-          # tells the script which release it must see before trusting the API
-          # response - the release/tag we just published above - so it retries
-          # past any read-after-write lag instead of silently regenerating
-          # CHANGELOG.md from a stale list that's missing this release.
-          node scripts/generate-changelog.js
-
-          # Match the repo's Prettier style so the husky pre-commit
-          # format check passes on the generated file
-          npx prettier --write CHANGELOG.md
-
-          # Commit and push if changed
-          git config user.name "${{ github.actor }}"
-          git config user.email "${{ github.actor}}@users.noreply.github.com"
-          git add CHANGELOG.md
-          if git diff --staged --quiet; then
-            echo "CHANGELOG.md unchanged"
-          else
-            # Generated docs-only commit; skip the full lint/test pre-commit hook
-            git commit --no-verify -m "docs: update CHANGELOG.md from releases"
-            git push origin releases
-            echo "CHANGELOG.md updated and pushed"
-          fi
 
       # --- Steps for 'master' branch ---
       
@@ -616,3 +595,15 @@ jobs:
           git config user.email "${{ github.actor}}@users.noreply.github.com"
           # Publish alpha: bumps version, creates tag vx.y.z-alpha.N, commits, pushes commit/tag, publishes to npm
           npx lerna publish --conventional-commits --conventional-prerelease --dist-tag alpha --yes
+
+  # Regenerates root CHANGELOG.md once the stable release is published
+  release-changelog:
+    name: Update CHANGELOG.md
+    needs: publish
+    if: ${{ github.ref_name == 'releases' && needs.publish.result == 'success' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-changelog.yml
+    with:
+      expected_tag: ${{ needs.publish.outputs.release_tag }}
+    secrets: inherit

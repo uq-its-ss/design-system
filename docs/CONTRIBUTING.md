@@ -317,7 +317,7 @@ npm install @uqds/button@alpha
 5. Approval granted via issue comment
 6. Packages published to npm with `@latest` tag
 7. GitHub Release published (with your manual summary)
-8. Root CHANGELOG.md auto-generated from release
+8. Root CHANGELOG.md auto-generated from release (separate `release-changelog.yml` workflow; its push is ignored by publish workflows via `paths-ignore`)
 9. Per-package CHANGELOGs updated
 
 **Release naming:** Date-based (e.g., "Release: 2026-08-31")

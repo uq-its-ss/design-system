@@ -9,6 +9,9 @@ on:
     branches:
       - master
       - releases
+    # CHANGELOG.md-only pushes (from release-changelog.yml) must not redeploy
+    paths-ignore:
+      - CHANGELOG.md
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest

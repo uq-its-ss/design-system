@@ -355,11 +355,11 @@ Publishing uses npm's [Trusted Publishing](https://docs.npmjs.com/generating-pro
 
 ## Additional Resources
 
-- [Code Standards](./standards/standards.md)
-- [Testing Guide](./testing/testing-linting.md)
-- [Creating a Package](./create-a-package.md)
-- [Using Storybook](./using-storybook.md)
-- [Release Documentation Strategy](./adr/0002-release-documentation-strategy.md)
+- [Code Standards](./docs/standards/standards.md)
+- [Testing Guide](./docs/testing/testing-linting.md)
+- [Creating a Package](./docs/create-a-package.md)
+- [Using Storybook](./docs/using-storybook.md)
+- [Release Documentation Strategy](./docs/adr/0002-release-documentation-strategy.md)
 
 ---
 

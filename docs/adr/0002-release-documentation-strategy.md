@@ -77,7 +77,8 @@ The draft is created before the git release tag exists, so GitHub assigns it an 
    - Creates git tags: `@uqds/package@version` (per-package) + `release-YYYY-MM-DD` (release tag)
    - Publishes to npm with `@latest` dist-tag
    - **Publishes GitHub Release** (with manual summary + auto-generated details)
-   - **Auto-generates root CHANGELOG.md** from all stable GitHub Releases
+   - **Auto-generates root CHANGELOG.md** from all stable GitHub Releases, via the standalone `release-changelog.yml` workflow (called as the last job of Publish NPM; also runnable manually with `workflow_dispatch`). It is the only writer of CHANGELOG.md and pushes a `docs: update CHANGELOG.md from releases` commit to `releases`. Publish NPM and Publish Storybook use `paths-ignore: CHANGELOG.md` on `push`, so that commit cannot retrigger them (previously it did, creating a duplicate release and an endless loop)
+   - Same-day releases get a `.N` tag suffix (`release-YYYY-MM-DD.2`) and a matching title (`Release: YYYY-MM-DD.2`)
 
 **Release notes format:**
 

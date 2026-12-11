@@ -147,8 +147,19 @@ function generateChangelog(releases) {
   lines.push("---");
   lines.push("");
 
-  // Sort releases by date (newest first)
-  releases.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+  // Dedupe by tag name, then sort by tag creation time (newest first). The
+  // API's created_at is the tagged commit date; published_at breaks ties.
+  const seen = new Set();
+  releases = releases.filter((release) => {
+    if (seen.has(release.tag_name)) return false;
+    seen.add(release.tag_name);
+    return true;
+  });
+  releases.sort(
+    (a, b) =>
+      new Date(b.created_at) - new Date(a.created_at) ||
+      new Date(b.published_at) - new Date(a.published_at),
+  );
 
   // Add each release
   for (const release of releases) {

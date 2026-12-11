@@ -1,0 +1,69 @@
+name: Release Changelog
+
+# Single writer for root CHANGELOG.md. Regenerates it from GitHub Releases and
+# pushes to `releases`. The push only touches CHANGELOG.md, which the publish
+# workflows ignore via paths-ignore, so it cannot retrigger a release.
+
+on:
+  workflow_call:
+    inputs:
+      expected_tag:
+        description: Release tag that must be visible in the GitHub API before generating
+        type: string
+        required: false
+    secrets:
+      UQDS_PERSONAL_ACCESS_TOKEN:
+        required: true
+  workflow_dispatch:
+    inputs:
+      expected_tag:
+        description: Release tag that must be visible in the GitHub API before generating (optional)
+        type: string
+        required: false
+
+concurrency:
+  group: release-changelog
+  cancel-in-progress: false
+
+jobs:
+  update-changelog:
+    name: Update CHANGELOG.md
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: "⬇️ Checkout releases"
+        uses: actions/checkout@v6
+        with:
+          ref: releases
+          token: ${{ secrets.UQDS_PERSONAL_ACCESS_TOKEN }}
+
+      - name: "⎔ Setup node 24"
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: "📦️ Install dependencies"
+        run: npm ci
+
+      - name: "📄 Generate and push CHANGELOG.md"
+        env:
+          GH_TOKEN: ${{ secrets.UQDS_PERSONAL_ACCESS_TOKEN }}
+          EXPECTED_RELEASE_TAG: ${{ inputs.expected_tag }}
+        run: |
+          node scripts/generate-changelog.js
+
+          # Match the repo's Prettier style so the pre-commit format check passes
+          npx prettier --write CHANGELOG.md
+
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor }}@users.noreply.github.com"
+          git add CHANGELOG.md
+          if git diff --staged --quiet; then
+            echo "CHANGELOG.md unchanged"
+          else
+            git commit --no-verify -m "docs: update CHANGELOG.md from releases"
+            git pull --rebase origin releases
+            git push origin releases
+            echo "CHANGELOG.md updated and pushed"
+          fi

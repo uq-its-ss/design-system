@@ -10,6 +10,7 @@ import "@uqds/button/src/scss/main.scss";
 import "@uqds/icon/src/scss/main.scss";
 import "@uqds/link-grid/src/scss/main.scss";
 import "@uqds/alert/src/scss/main.scss";
+import "@uqds/member-logos/src/scss/main.scss";
 import "@uqds/accordion/src/scss/main.scss";
 import "@uqds/form/src/scss/main.scss";
 import "@uqds/captcha/src/scss/main.scss";
